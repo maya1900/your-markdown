@@ -4,7 +4,11 @@
 
 ## 页面截图
 
-![Your Markdown 页面截图](docs/assets/your-markdown-screenshot.png)
+| 和纸主题 | 森林主题 |
+| --- | --- |
+| ![Your Markdown 和纸主题截图](docs/assets/QQ20260520-193510.png) | ![Your Markdown 森林主题截图](docs/assets/QQ20260520-193455.png) |
+| 墨迹主题 | 樱草主题 |
+| ![Your Markdown 墨迹主题截图](docs/assets/QQ20260520-193527.png) | ![Your Markdown 樱草主题截图](docs/assets/QQ20260520-193540.png) |
 
 ## 功能
 
