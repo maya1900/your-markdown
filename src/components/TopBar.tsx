@@ -1,5 +1,7 @@
-import { Download, FileText, Leaf, Printer } from "lucide-react";
+import { useState } from "react";
+import { Download, FileText, Info, Leaf, Printer } from "lucide-react";
 import { formatDateTime, getDisplayTitle, type Note } from "../lib/notes";
+import { AboutDialog } from "./AboutDialog";
 
 interface TopBarProps {
   note: Note | null;
@@ -8,6 +10,7 @@ interface TopBarProps {
 }
 
 export function TopBar({ note, onExportMarkdown, onExportPdf }: TopBarProps) {
+  const [aboutOpen, setAboutOpen] = useState(false);
   return (
     <header className="topbar">
       <div className="flex min-w-0 items-center gap-3">
@@ -38,8 +41,18 @@ export function TopBar({ note, onExportMarkdown, onExportPdf }: TopBarProps) {
           <span className="hidden sm:inline">导出 PDF</span>
           <span className="sm:hidden">PDF</span>
         </button>
+        <button
+          aria-label="关于"
+          className="button-secondary"
+          type="button"
+          onClick={() => setAboutOpen(true)}
+        >
+          <Info aria-hidden="true" className="h-4 w-4" />
+          <span className="hidden sm:inline">关于</span>
+        </button>
         <FileText aria-hidden="true" className="hidden h-4 w-4 text-[oklch(var(--color-muted)/0.7)] md:block" />
       </div>
+      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </header>
   );
 }
